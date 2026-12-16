@@ -49,6 +49,10 @@
         doInstallCheck = false;
         doCheck = false;
       });
+
+      # Track the latest Anthropic Claude Code release via sadjow/claude-code-nix
+      # rather than waiting for nixpkgs-unstable channel propagation.
+      inherit (inputs.claude-code.overlays.default final prev) claude-code;
     };
 
   unstable-packages = final: _prev: {

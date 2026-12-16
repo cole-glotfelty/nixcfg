@@ -54,7 +54,7 @@
     pandoc
     imagemagick
     hugo
-    unstable.claude-code
+    claude-code
     gemini-cli
   ];
 }
