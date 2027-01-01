@@ -23,7 +23,7 @@ in {
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = !pkgs.stdenv.isDarwin;
+        assertion = !pkgs.stdenv.hostPlatform.isDarwin;
         message = ''
           Printing module is enabled but you're running on macOS.
 

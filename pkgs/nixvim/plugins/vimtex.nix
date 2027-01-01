@@ -18,8 +18,8 @@
     settings = {
       compiler_method = "latexmk";
       latexmk_engines = { _ = "pdflatex"; };
-      view_method = if pkgs.stdenv.isDarwin then "skim" else "zathura";
-      viewer_options = if pkgs.stdenv.isDarwin then [] else [ "-sync" "-unique" ];
+      view_method = if pkgs.stdenv.hostPlatform.isDarwin then "skim" else "zathura";
+      viewer_options = if pkgs.stdenv.hostPlatform.isDarwin then [] else [ "-sync" "-unique" ];
     };
   };
 }

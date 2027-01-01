@@ -32,12 +32,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    warnings = optional pkgs.stdenv.isDarwin
+    warnings = optional pkgs.stdenv.hostPlatform.isDarwin
       "Hyprland is enabled but you're on macOS. Hyprland is a Linux Wayland compositor and won't work on macOS.";
 
     assertions = [
       {
-        assertion = pkgs.stdenv.isLinux;
+        assertion = pkgs.stdenv.hostPlatform.isLinux;
         message = ''
           Hyprland is only supported on Linux systems.
 
@@ -77,6 +77,7 @@ in {
 
     # Set Cursor
     home.pointerCursor = {
+      enable = true;
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Classic";
       size = 24;

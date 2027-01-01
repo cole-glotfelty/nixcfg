@@ -45,7 +45,7 @@ in {
 
   config = lib.mkIfAnyHMOpt config (hmCfg: hmCfg.features.applications.brave.enable or false) {
     # Linux: Create Brave enterprise policies in /etc/brave/policies/managed/
-    environment.etc = lib.mkIf pkgs.stdenv.isLinux {
+    environment.etc = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       "brave/policies/managed/nixos-brave-policies.json" = {
         mode = "0644";
         text = linuxPolicyContent;
@@ -53,7 +53,7 @@ in {
     };
 
     # macOS: Create Brave enterprise policies in /Library/Managed Preferences/
-    system.activationScripts = lib.mkIf pkgs.stdenv.isDarwin {
+    system.activationScripts = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       bravePolicies = {
         text = ''
           # Create Brave policies for macOS

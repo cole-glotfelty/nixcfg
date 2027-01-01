@@ -73,7 +73,7 @@ in {
         # script into status-right; do not remove this from the status line.
         continuumSave =
           "${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/scripts/continuum_save.sh";
-        batterySeg = optionalString pkgs.stdenv.isDarwin
+        batterySeg = optionalString pkgs.stdenv.hostPlatform.isDarwin
           "#[fg=#${c.yellow}]#(${battery})  ";
       in ''
         setw -g pane-base-index 1

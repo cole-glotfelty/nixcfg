@@ -22,7 +22,7 @@ in {
 
   config = mkIf cfg.enable {
     # Only install on supported Linux platforms
-    home.packages = mkIf pkgs.stdenv.isLinux (
+    home.packages = mkIf pkgs.stdenv.hostPlatform.isLinux (
       let
         system = pkgs.stdenv.hostPlatform.system;
         zenPackage = inputs.zen-browser.packages.${system}.default or null;
@@ -32,7 +32,7 @@ in {
     );
 
     # TODO: Add macOS support when available
-    warnings = mkIf (cfg.enable && pkgs.stdenv.isDarwin) [
+    warnings = mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) [
       "Zen Browser is not yet available for macOS. Package will not be installed."
     ];
   };

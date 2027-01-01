@@ -61,14 +61,14 @@ with lib;
   config = {
     warnings = 
       # Wayland vs X11 clipboard command warnings
-      (optional (pkgs.stdenv.isLinux && config.custom.defaults.copyCommand == "xclip") 
+      (optional (pkgs.stdenv.hostPlatform.isLinux && config.custom.defaults.copyCommand == "xclip") 
         "copyCommand is set to 'xclip' (X11) but you might be running Wayland. Consider using 'wl-copy' for better compatibility.") ++
       
-      (optional (pkgs.stdenv.isLinux && config.custom.defaults.copyCommand == "pbcopy") 
+      (optional (pkgs.stdenv.hostPlatform.isLinux && config.custom.defaults.copyCommand == "pbcopy") 
         "copyCommand is set to 'pbcopy' (macOS) but you're on Linux. Use 'wl-copy' for Wayland or 'xclip' for X11.") ++
       
       # macOS vs Linux clipboard command warnings  
-      (optional (pkgs.stdenv.isDarwin && elem config.custom.defaults.copyCommand ["wl-copy" "xclip"]) 
+      (optional (pkgs.stdenv.hostPlatform.isDarwin && elem config.custom.defaults.copyCommand ["wl-copy" "xclip"]) 
         "copyCommand is set to '${config.custom.defaults.copyCommand}' (Linux) but you're on macOS. Use 'pbcopy' instead.");
 
     assertions = [
@@ -78,8 +78,8 @@ with lib;
           custom.defaults.copyCommand must be set for clipboard functionality.
           
           Platform-appropriate options:
-            ${optionalString pkgs.stdenv.isLinux "Linux: copyCommand = \"wl-copy\"; # (Wayland) or \"xclip\"; # (X11)"}
-            ${optionalString pkgs.stdenv.isDarwin "macOS: copyCommand = \"pbcopy\";"}
+            ${optionalString pkgs.stdenv.hostPlatform.isLinux "Linux: copyCommand = \"wl-copy\"; # (Wayland) or \"xclip\"; # (X11)"}
+            ${optionalString pkgs.stdenv.hostPlatform.isDarwin "macOS: copyCommand = \"pbcopy\";"}
         '';
       }
       

@@ -17,7 +17,7 @@
     enable = true;
     settings = {
       style = "night";
-      transparent = if pkgs.stdenv.isDarwin then false else true;
+      transparent = if pkgs.stdenv.hostPlatform.isDarwin then false else true;
     };
   };
 }

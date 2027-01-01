@@ -11,7 +11,7 @@ in {
   config = lib.mkIfAnyHMOpt config (hmCfg: hmCfg.features.desktop.hyprland.enable or false) {
     assertions = [
       {
-        assertion = !pkgs.stdenv.isDarwin;
+        assertion = !pkgs.stdenv.hostPlatform.isDarwin;
         message = ''
           Hyprland module is enabled but you're running on macOS.
           

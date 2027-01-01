@@ -38,7 +38,7 @@ with lib;
       flakeInputs;
 
     settings = {
-      experimental-features = mkDefault "nix-command flakes";
+      experimental-features = mkDefault [ "nix-command" "flakes" ];
       download-buffer-size = mkDefault 134217728;
       # Include root and all wheel group users as trusted
       trusted-users = [ "root" "@wheel" ];

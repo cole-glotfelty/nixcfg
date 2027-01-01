@@ -5,7 +5,7 @@ let
   cfg = config.features.applications.mpd;
   home = config.home.homeDirectory;
   musicDir =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "${home}/Music"
     else "${home}/Media/Music";
 in {
@@ -23,7 +23,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    services.mpd = mkIf (!pkgs.stdenv.isDarwin) {
+    services.mpd = mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
       enable = true;
       musicDirectory = musicDir;
       extraConfig = ''
@@ -37,9 +37,9 @@ in {
       '';
     };
 
-    home.packages = mkIf pkgs.stdenv.isDarwin [ pkgs.mpd ];
+    home.packages = mkIf pkgs.stdenv.hostPlatform.isDarwin [ pkgs.mpd ];
 
-    xdg.configFile."mpd/mpd.conf" = mkIf pkgs.stdenv.isDarwin {
+    xdg.configFile."mpd/mpd.conf" = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       text = ''
         music_directory     "${musicDir}"
         db_file             "${home}/.local/share/mpd/mpd.db"
@@ -57,7 +57,7 @@ in {
       '';
     };
 
-    launchd.agents.mpd = mkIf pkgs.stdenv.isDarwin {
+    launchd.agents.mpd = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       config = {
         ProgramArguments = [

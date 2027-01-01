@@ -21,17 +21,19 @@
       erlang
     ];
 
+    highlight = {
+      enable = true;
+      enableVimSyntax = false;
+    };
+
+    indent = {
+      enable = true;
+      disable = [ "python" ];
+    };
+
     settings = {
       auto_install = false;  # Disable runtime installation (would fail on read-only Nix store)
       sync_install = false;
-      highlight = {
-        enable = true;
-        additional_vim_regex_highlighting = false;
-      };
-      indent = {
-        enable = true;
-        disable = [ "python" ];
-      };
     };
   };
 

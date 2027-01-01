@@ -34,19 +34,19 @@ in {
       enableBashIntegration = mkDefault true;
 
       # Ctrl+T: File widget with bat preview
-      fileWidgetOptions = [
+      fileWidget.options = [
         "--preview '${pkgs.bat}/bin/bat --color=always --style=numbers --line-range=:500 {} 2>/dev/null || cat {}'"
         "--preview-window 'right:60%:wrap'"
       ];
 
       # Alt+C: Directory widget with tree preview
-      changeDirWidgetOptions = [
+      changeDirWidget.options = [
         "--preview '${pkgs.tree}/bin/tree -C {} | head -200'"
         "--preview-window 'right:50%:wrap'"
       ];
 
       # Ctrl+R: History widget (no preview needed)
-      historyWidgetOptions = [
+      historyWidget.options = [
         "--preview-window 'hidden'"
       ];
     };

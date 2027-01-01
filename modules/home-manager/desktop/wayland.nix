@@ -19,12 +19,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    warnings = optional pkgs.stdenv.isDarwin
+    warnings = optional pkgs.stdenv.hostPlatform.isDarwin
       "Wayland tools are enabled but you're on macOS. Wayland is Linux-specific - consider disabling features.desktop.wayland.enable on macOS systems.";
 
     assertions = [
       {
-        assertion = pkgs.stdenv.isLinux;
+        assertion = pkgs.stdenv.hostPlatform.isLinux;
         message = ''
           Wayland module is only supported on Linux systems.
           

@@ -29,7 +29,7 @@ in {
       # plex-desktop # personal streamed media
       # plexamp
       # cider # apple music client (electron bleh)
-    ] ++ lib.optionals stdenv.isLinux [
+    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
       # Linux-specific packages
       foliate # epub reader
       zathura # pdf viewer  
@@ -39,7 +39,7 @@ in {
 
     # Use Homebrew cask on macOS due to nixpkgs build issues
     programs.mpv = {
-      # enable = pkgs.stdenv.isLinux;
+      # enable = pkgs.stdenv.hostPlatform.isLinux;
       enable = true;
       config = {
         # Hardware acceleration
@@ -47,7 +47,7 @@ in {
         # Video output - use gpu for better compatibility on macOS
         vo = "gpu";
         # GPU API - Use vulkan on macOS (metal not available in this build)
-        gpu-api = if pkgs.stdenv.isDarwin then "vulkan" else "auto";
+        gpu-api = if pkgs.stdenv.hostPlatform.isDarwin then "vulkan" else "auto";
         # Better seeking and playback
         hr-seek = "yes";
         # Window settings
@@ -58,7 +58,7 @@ in {
         # Cache settings
         cache = "yes";
         demuxer-max-bytes = "512MiB";
-      } // lib.optionalAttrs pkgs.stdenv.isDarwin {
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         # Audio output - only set on macOS; Linux uses built-in auto-detection
         ao = "coreaudio";
       };
