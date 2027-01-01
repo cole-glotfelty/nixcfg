@@ -9,10 +9,9 @@ in {
     Included apps:
     - Media: Audacity, OBS, Blender, GIMP, XLD, MakeMKV
     - Productivity: DrawIO, Numi, Picard
-    - Communication: Signal, Telegram
+    - Communication: Signal
     - Utilities: Mullvad VPN, Transmission, Tor Browser
-    - Games: SuperTuxKart
-    - System: UTM, XQuartz, Raspberry Pi Imager
+    - System: UTM, Raspberry Pi Imager
 
     Dependencies: features.homebrew.enable
   '');
@@ -26,19 +25,15 @@ in {
         "drawio"
         "makemkv"
         "mullvad-vpn"
-        "museeks"
         "musicbrainz-picard"
         "numi"
         "obs"
         "raspberry-pi-imager"
         "signal"
-        "telegram"
-        "supertuxkart"
         "transmission"
         "tor-browser"
         "utm"
         "xld"
-        "xquartz"
         "gimp"
         "rockboxutility"
       ];

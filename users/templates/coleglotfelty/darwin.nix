@@ -14,7 +14,13 @@ in mkIf userConfigExists ({
     packages = [ inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default ];
   };
 
-  home-manager.users.coleglotfelty = import ./.;
+  home-manager.users.coleglotfelty = {
+    imports = [
+      ./.
+    ] ++ lib.optionals userConfigExists [
+      userConfigPath
+    ];
+  };
 } // {
   system.primaryUser = "coleglotfelty";
 })

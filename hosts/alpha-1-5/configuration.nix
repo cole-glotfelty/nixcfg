@@ -25,7 +25,7 @@
   # Enable alternative shell support in nix-darwin.
   programs.zsh.enable = true;
 
-  environment.systemPackages = with pkgs; [ vim git nixd just ];
+  environment.systemPackages = with pkgs; [ vim git nixd just alacritty mpv ];
 
   # Set Git commit hash for darwin-version.
   system.configurationRevision = self.rev or self.dirtyRev or null;
